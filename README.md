@@ -8,7 +8,7 @@ Proyecto de la asignatura Desarrollo de Aplicaciones Móviles (DSY1105), Duoc UC
 
 Integrantes: Rodrigo Callealta y Eduardo Bray.
 
-Es un juego para personas que hablan turco y quieren aprender español. Aunque la carpeta del proyecto se llama AprendiendoTurco, la aplicación enseña español desde el turco. El contexto y las explicaciones están en turco y las alternativas en español. Las primeras pantallas tienen algunas etiquetas en ambos idiomas.
+Es un juego para personas que hablan turco y quieren aprender español. El contexto y las explicaciones están en turco y las alternativas en español. Las primeras pantallas tienen algunas etiquetas en ambos idiomas.
 
 ### Contexto, problemática y objetivos
 
@@ -221,7 +221,7 @@ Project for the Mobile Application Development course (DSY1105), Duoc UC.
 
 Team members: Rodrigo Callealta and Eduardo Bray.
 
-This is a game for Turkish speakers learning Spanish. Although the project folder is named AprendiendoTurco, the app teaches Spanish through Turkish. Story context and explanations are in Turkish, while answer choices are in Spanish. The initial screens include some bilingual labels.
+This is a game for Turkish speakers learning Spanish. Story context and explanations are in Turkish, while answer choices are in Spanish. The initial screens include some bilingual labels.
 
 ### Context, problem and objectives
 
