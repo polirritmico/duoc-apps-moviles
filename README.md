@@ -75,6 +75,19 @@ La organización sigue una separación por responsabilidades: las pantallas pres
 
 El flujo de navegación es: **inicio de sesión → bienvenida → contexto → preguntas → final con recompensa → bienvenida**. La lógica permite avanzar solo con una respuesta válida; los reintentos mantienen la escena y el camino anterior. El estado de la partida vive en memoria.
 
+### Animaciones de la interfaz
+
+Las animaciones están implementadas con Jetpack Compose en [PreguntaScreen.kt](app/src/main/java/cl/duoc/aprendiendoturco/ui/screens/PreguntaScreen.kt). Su propósito es destacar la retroalimentación después de elegir una alternativa y mostrar el progreso de la actividad.
+
+- **Aparición de la explicación:** `AnimatedVisibility` muestra el bloque de retroalimentación cuando `estado.respuesta` deja de ser nulo. La entrada combina tres efectos que se ejecutan juntos:
+  - `fadeIn(tween(350))`: aparición gradual durante 350 ms.
+  - `scaleIn(initialScale = 0.88f)`: crecimiento desde el 88 % del tamaño, con un rebote elástico configurado mediante `spring`, `DampingRatioMediumBouncy` y `StiffnessLow`.
+  - `slideInVertically`: desplazamiento desde 60 píxeles por debajo de la posición final, durante 350 ms.
+- **Salida de la explicación:** la transición de salida está configurada con `fadeOut(tween(200))`. Al reintentar se limpia la respuesta y se habilita una nueva elección.
+- **Indicador de progreso:** `LinearProgressIndicator` recibe un valor definido mediante `animateFloatAsState` y `tween(400)`. El valor objetivo se calcula como `(numeroPregunta - 1) / 5f`, según la pregunta actual.
+
+Para observar la entrada de la explicación, inicia una partida y selecciona una alternativa. Usa el botón de reintento para volver a elegir y el de continuar, después de una respuesta correcta, para pasar a la siguiente pregunta. Las animaciones acompañan la explicación escrita; la validación de la respuesta y el avance siguen a cargo del ViewModel.
+
 ### Recursos nativos y permisos
 
 Se integran dos recursos nativos del dispositivo:
@@ -266,6 +279,19 @@ Two native resources are integrated:
 - **Vibration:** `VibradorNativo.kt` uses VibratorManager on Android 12 or newer and Vibrator on older versions. A correct answer triggers a 140 ms vibration if hardware is available.
 
 The manifest declares INTERNET for the API/image and VIBRATE for haptic feedback. Neither requires a runtime permission prompt. The app does not record audio. Check vibration on a physical phone and sounds with the media volume enabled.
+
+### Interface animations
+
+Animations use Jetpack Compose in [PreguntaScreen.kt](app/src/main/java/cl/duoc/aprendiendoturco/ui/screens/PreguntaScreen.kt). They highlight feedback after an answer is selected and display activity progress.
+
+- **Feedback entrance:** `AnimatedVisibility` shows the feedback block when `estado.respuesta` is no longer null. Its entrance combines three simultaneous effects:
+  - `fadeIn(tween(350))`: a gradual appearance over 350 ms.
+  - `scaleIn(initialScale = 0.88f)`: growth from 88% of the final size, with a spring bounce using `DampingRatioMediumBouncy` and `StiffnessLow`.
+  - `slideInVertically`: movement from 60 pixels below the final position over 350 ms.
+- **Feedback exit:** the exit transition is configured with `fadeOut(tween(200))`. Retrying clears the selected answer and enables another choice.
+- **Progress indicator:** `LinearProgressIndicator` receives a value defined through `animateFloatAsState` and `tween(400)`. Its target value is `(numeroPregunta - 1) / 5f`, based on the current question.
+
+To observe the feedback entrance, start a game and select an answer. Retry to choose again, or continue after a correct answer to reach the next question. Animations support the written explanation; answer validation and progression remain the ViewModel's responsibility.
 
 ### Test accounts
 
