@@ -182,36 +182,24 @@ No requiere cuenta ni clave. Se necesita internet para la fotografía; si falla 
 
 ### APK firmado en modo release
 
-El archivo de entrega generado desde Android Studio es `app/release/app-release.apk`. Se puede copiar y entregar por separado del código fuente. El APK ya incorpora la firma digital; el archivo de claves no forma parte de la entrega.
+El APK de entrega es `app/release/app-release.apk`, generado en Android Studio en modo **release** con firma digital incorporada.
 
-Para volver a generarlo:
+Para generarlo, usa **Build → Generate Signed App Bundle / APK**, selecciona **APK**, el módulo **app**, tu archivo de claves y la variante **release**. Al terminar, pulsa **Locate** para encontrar el archivo.
 
-1. Abre **Build → Generate Signed App Bundle / APK** (el nombre puede variar ligeramente según la versión de Android Studio).
-2. Selecciona **APK** y el módulo **app**.
-3. Selecciona el archivo de claves existente (`.jks`), su alias y sus contraseñas. Para actualizar la misma app, conserva y utiliza la misma clave.
-4. Selecciona la variante **release**, la carpeta de destino `app` y pulsa **Create**.
-5. Al finalizar correctamente, usa **Locate** para encontrar `app/release/app-release.apk`.
+Para instalarlo, copia el APK a un teléfono con Android 7.0 o superior, ábrelo y autoriza la instalación desde esa fuente si Android lo solicita. La fotografía de recompensa requiere conexión a internet.
 
-La firma se introduce desde el asistente de Android Studio; no hay una configuración de firma release con contraseñas en el archivo Gradle del proyecto. Ejecutar `assembleRelease` por sí solo no garantiza un APK firmado con esa clave.
-
-Para instalarlo, copia el APK a un teléfono con Android 7.0 o superior, ábrelo y autoriza la instalación desde esa fuente si Android lo solicita. Si ya existe una instalación con el mismo identificador pero una firma diferente, Android puede impedir la actualización; desinstala la versión de prueba anterior si corresponde, teniendo en cuenta que se eliminan sus datos.
-
-Comprueba el inicio de sesión, la historia completa, los efectos nativos y la recompensa antes de la defensa. Sin conexión, las preguntas y efectos locales siguen disponibles; la fotografía requiere internet y dispone de manejo de error y reintento.
-
-El `.gitignore` excluye APK, archivos `.jks`, `.keystore` y propiedades de claves. Conserva la clave y sus contraseñas de forma privada y con respaldo. El APK se entrega por separado; no es necesario versionarlo en Git.
+El APK se entrega por separado del código fuente. Conserva el archivo `.jks` y sus contraseñas de forma privada y con respaldo para firmar futuras actualizaciones.
 
 ### Relación con el encargo y el EFT
 
-Esta entrega es un avance para el Examen Final Transversal, desarrollado en pareja. La relación siguiente corresponde a los criterios proporcionados en el encargo:
+El proyecto se desarrolla en pareja como avance para el Examen Final Transversal (EFT). La propuesta vincula una problemática definida con una solución móvil e integra los aprendizajes de la Experiencia 3, en línea con los criterios del encargo:
 
 - **Dos o más recursos nativos:** audio con SoundPool y vibración mediante los servicios nativos de Android.
 - **API externa:** recompensa de la pantalla final obtenida de Dog CEO mediante Retrofit.
 - **Pruebas unitarias:** validación del acceso, reglas de avance de la historia y tratamiento de respuestas de la API.
-- **APK firmado release:** procedimiento de generación y archivo instalable descritos en la sección anterior.
+- **APK firmado release:** archivo instalable con firma digital incorporada.
 - **Documentación técnica:** tecnologías, arquitectura, estructura, permisos, API, ejecución, pruebas y distribución documentados en este README.
 - **Contexto definido:** problemática simulada, público objetivo, objetivos y alcance descritos al inicio.
-
-La pauta específica del EFT no estaba disponible al preparar esta documentación. Esta relación cubre los criterios conocidos del encargo y deberá contrastarse con dicha pauta cuando el docente la facilite.
 
 ## English
 
@@ -362,16 +350,21 @@ No account or API key is required. The image is paired with “Perro — Köpek�
 
 ### Signed release APK
 
-The delivery file generated through Android Studio is `app/release/app-release.apk`. To generate it again, open **Build → Generate Signed App Bundle / APK**, choose **APK** and module **app**, select the existing keystore and alias, enter the passwords, choose **release**, set the destination to `app` and press **Create**. Use **Locate** when the build completes.
+The delivery file is `app/release/app-release.apk`, generated in Android Studio in **release** mode with an embedded digital signature.
 
-The APK contains the digital signature. Keep the keystore and passwords private and backed up; use the same signing key for future updates. Signing is supplied through the Android Studio wizard, not a committed Gradle signing configuration. Running `assembleRelease` alone does not guarantee signing with this key.
+To generate it, use **Build → Generate Signed App Bundle / APK**, select **APK**, module **app**, your keystore and the **release** variant. Use **Locate** when the build completes.
 
-Copy the APK to an Android 7.0 or newer phone, open it and allow installation from that source if prompted. An existing installation signed with a different key can block an update; if appropriate, uninstall the previous test version, which removes its data. Check login, the full story, native effects and reward before the presentation.
+To install it, copy the APK to an Android 7.0 or newer phone, open it and allow installation from that source if prompted. The reward image requires internet access.
 
-The repository ignores APKs, keystores and key properties. Deliver the APK separately from the source code.
+Deliver the APK separately from the source code. Keep the `.jks` file and its passwords private and backed up to sign future updates.
 
 ### Assignment and EFT context
 
-This pair project is an advance towards the Examen Final Transversal (EFT). It documents the assignment's known criteria: native audio and vibration, an external API, local business-logic tests, a signed release APK, technical documentation, and a defined problem, audience, objectives and scope.
+This pair project is an advance towards the Examen Final Transversal (EFT). It connects a defined problem with a mobile solution and integrates the learning from Experiencia 3, in line with the assignment criteria:
 
-The separate EFT rubric was not available when preparing this document. Alignment with any additional criteria must be checked when the instructor provides it.
+- **Two or more native resources:** SoundPool audio and vibration through Android's native services.
+- **External API:** a final-screen reward retrieved from Dog CEO through Retrofit.
+- **Unit tests:** sign-in validation, story progression rules and API response handling.
+- **Signed release APK:** an installable file with an embedded digital signature.
+- **Technical documentation:** technologies, architecture, code structure, permissions, API, setup, tests and distribution documented in this README.
+- **Defined context:** a simulated problem, target audience, objectives and scope described at the beginning.
