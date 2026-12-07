@@ -5,7 +5,6 @@ import cl.duoc.aprendiendoturco.model.QuizQuestion
 
 
 class DemoQuizDataSource {
-    // TODO: Extraer la data completamente de la clase. Definir una interfaz y quizás agregar un builder o algo similar.
 
     // Datos de la primera pregunta. El camino servirá para la siguiente escena.
     private val alternativasInicio = listOf(
